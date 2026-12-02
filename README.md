@@ -24,7 +24,7 @@ The source code of the Pi apps is private, so their sections describe what each 
 
 A mobile social app where people join lounges, write posts, and meet others through random-match and real-time chat.
 
-36,000+ Pi accounts have signed in. In September–October 2026 it had about 1,800 signed-in users a day, peaking at 2,100.
+It has reached 3,000+ visitors a day, and 36,000+ Pi users have signed in.
 
 **Features**
 - Lounges with posts, comments, stories, and member approval by the lounge owner
