@@ -2,7 +2,9 @@
 
 # Portfolio
 
-Full-stack web apps I have built and run.
+**Website: [developforpi.github.io/portfolio](https://developforpi.github.io/portfolio/)** — the same projects with screenshots.
+
+Full-stack web apps I have built and run. My first app, BLIND Lounge, won 1st place overall at Pi Hackathon 2025.
 Four of them are for the [Pi Network](https://minepi.com) ecosystem: they run in Pi Browser, sign users in with their Pi account, and are live on Pi mainnet.
 Cameo is a team project on Solana.
 
@@ -21,6 +23,8 @@ The source code of the Pi apps is private, so their sections describe what each 
 ## BLIND Lounge
 
 A mobile social app where people join lounges, write posts, and meet others through random-match and real-time chat.
+
+36,000+ Pi accounts have signed in. In September–October 2026 it had about 1,800 signed-in users a day, peaking at 2,100.
 
 **Features**
 - Lounges with posts, comments, stories, and member approval by the lounge owner
@@ -62,6 +66,8 @@ A marketplace where Pi users buy and sell second-hand goods with each other.
 ## PiPeek
 
 A block explorer for the Pi blockchain, covering Mainnet, Testnet1 and Testnet2.
+
+About 300 visitors a day from 116 countries, bots excluded (measured since October 22, 2026).
 
 **Features**
 - Blocks, transactions, payments and accounts, each network under its own address

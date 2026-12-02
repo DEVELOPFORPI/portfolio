@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Junseok Kang · Full-stack developer</title>
+  <meta name="description" content="Portfolio of Junseok Kang: five live web apps on Pi Network and Solana, including the 1st-place app of Pi Hackathon 2025.">
+  <meta property="og:title" content="Junseok Kang · Full-stack developer">
+  <meta property="og:description" content="Five live web apps on Pi Network and Solana, including the 1st-place app of Pi Hackathon 2025.">
+  <meta property="og:type" content="website">
+  <link rel="alternate" hreflang="ko" href="ko.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%2316151a%22/%3E%3Ctext x=%2250%22 y=%2266%22 font-size=%2248%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Arial%22 font-weight=%22700%22%3EJK%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <span class="name">Junseok Kang</span>
+      <nav>
+        <a class="hide-sm" href="#projects">Projects</a>
+        <a class="hide-sm" href="#how">How I work</a>
+        <a href="https://github.com/DEVELOPFORPI">GitHub</a>
+        <span class="lang"><b>EN</b> · <a href="ko.html">한국어</a></span>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-grid">
+        <div>
+        <span class="eyebrow">🏆 1st place overall · Pi Hackathon 2025</span>
+        <h1>Full-stack developer who ships and runs real web apps.</h1>
+        <p class="lead">I design, build and operate web apps end to end, from the first screen to payments, servers and releases. I use AI coding tools to move fast and check every change on a test network before it goes live. Four of my apps run on Pi Network mainnet, and one is a Solana NFT project.</p>
+        <div class="cta">
+          <a class="btn primary" href="#projects">See the projects</a>
+          <a class="btn" href="https://youtu.be/1VOle5x4lhs">Hackathon winners video</a>
+        </div>
+        </div>
+        <img class="avatar" src="assets/profile.webp" alt="Junseok Kang" width="286" height="381">
+        </div>
+        <div class="stats">
+          <div class="stat"><b>1st / 2,100+</b><span>Pi Hackathon 2025, developers from 100+ countries</span></div>
+          <div class="stat"><b>5</b><span>live apps, built and running</span></div>
+          <div class="stat"><b>36,000+</b><span>Pi accounts signed in to BLIND Lounge</span></div>
+          <div class="stat"><b>24</b><span>interface languages, including right-to-left</span></div>
+        </div>
+      </section>
+
+      <section id="projects">
+        <h2>Projects</h2>
+        <p class="sub">The Pi apps are my own projects. Cameo is a two-person team project with public code.</p>
+
+        <article class="project" id="blind-lounge">
+          <img class="shot phone" src="assets/blindlounge.webp" alt="BLIND Lounge sign-in screen" loading="lazy">
+          <div>
+            <div class="head"><h3>BLIND Lounge</h3><span class="meta">Sep 2025 – present · built mostly by me</span></div>
+            <p class="tagline">A mobile social app with lounges, posts, random-match chat and real-time messaging.</p>
+            <span class="badge gold">1st place · Pi Hackathon 2025</span><span class="badge">~1,800 daily users (Sep–Oct 2026)</span>
+            <ul>
+              <li>Pi sign-in checked by the server, which then issues its own session token for every request and chat connection</li>
+              <li>Credits sold with Pi payments, added only after the server confirms the payment</li>
+              <li>Posts, stories, notices and comments translated into 24 languages by a background job with Gemini, with retries that never fall back to the original text</li>
+              <li>Real-time chat over Socket.IO, server-side image and video processing, and an admin panel for reports, notices and translation status</li>
+            </ul>
+            <div class="chips"><span>Next.js 15</span><span>React 19</span><span>TypeScript</span><span>Tailwind CSS 4</span><span>Socket.IO</span><span>Node.js · Express</span><span>MongoDB</span><span>Sentry</span><span>Docker</span></div>
+            <div class="links"><a href="https://blindlounge.com">blindlounge.com →</a><a href="https://youtu.be/1VOle5x4lhs">Winners announcement →</a></div>
+          </div>
+        </article>
+
+        <article class="project" id="marketpiepie">
+          <img class="shot phone" src="assets/marketpiepie.webp" alt="MarketPiePie home screen with listings" loading="lazy">
+          <div>
+            <div class="head"><h3>MarketPiePie</h3><span class="meta">May 2026 – present · solo</span></div>
+            <p class="tagline">A second-hand marketplace where Pi users buy and sell with each other.</p>
+            <ul>
+              <li>Listings, chat with the seller, offers, meetup or shipping, receipt confirmation and reviews</li>
+              <li>Disputes for trades that go wrong, handled from the admin panel</li>
+              <li>Item location set by GPS verification and kept for 30 days; home shows your own country first</li>
+              <li>Optional identity verification and profile badges paid in Pi; 24 languages</li>
+            </ul>
+            <div class="chips"><span>React 18</span><span>TypeScript</span><span>Vite</span><span>Tailwind CSS</span><span>Socket.IO</span><span>Node.js · Express</span><span>MySQL</span><span>Cloudflare R2</span></div>
+            <div class="links"><a href="https://marketpiepie.com">marketpiepie.com →</a></div>
+          </div>
+        </article>
+
+        <article class="project wide" id="pipeek">
+          <img class="shot" src="assets/pipeek.webp" alt="PiPeek explorer home with supply figures, price chart and wallet distribution" loading="lazy">
+          <div class="head"><h3>PiPeek</h3><span class="meta">Sep 2026 – present · solo</span></div>
+          <p class="tagline">A block explorer for the Pi blockchain, covering Mainnet, Testnet1 and Testnet2.</p>
+          <span class="badge">~300 visitors a day from 116 countries</span>
+          <div class="cols">
+            <div>
+              <h4>Features</h4>
+              <ul>
+                <li>Blocks, transactions, payments and wallets, each network under its own address</li>
+                <li>Top 10,000 wallets and the rank of any address, from its own wallet indexer</li>
+                <li>Price, wallet distribution, daily largest transfers and PI staked with services</li>
+                <li>Pi sign-in, community posts, wallet ratings, and badges granted only after the Pi payment is found on-chain</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Engineering</h4>
+              <ul>
+                <li>Indexes the public Horizon API into SQLite and resumes from saved checkpoints after a restart</li>
+                <li>Networks never borrow each other's data when one is down</li>
+                <li>Every outside call has a time limit, stalled jobs restart themselves, and delayed data is shown with an "as of" time</li>
+              </ul>
+            </div>
+          </div>
+          <div class="chips"><span>Next.js 16</span><span>React 19</span><span>TypeScript</span><span>WebGPU</span><span>Node.js</span><span>SQLite</span><span>10 languages</span></div>
+          <div class="links"><a href="https://pipeek.com">pipeek.com →</a></div>
+        </article>
+
+        <article class="project" id="loungemap">
+          <img class="shot phone" src="assets/loungemap.webp" alt="LoungeMap world map with search bar" loading="lazy">
+          <div>
+            <div class="head"><h3>LoungeMap</h3><span class="meta">Jul 2026 – present · solo</span></div>
+            <p class="tagline">A world map of lounges and local businesses. Owners pay in Pi to be easier to find.</p>
+            <ul>
+              <li>Search by region, name or category; place pages with photos, hours, amenities and reviews</li>
+              <li>Yearly owner badges in Pi that raise how many places can be listed and how far out they show on the map</li>
+              <li>Payments approved and completed on the server, which checks who paid, how much and for which badge; unfinished payments are completed on the next sign-in</li>
+              <li>Admin panel with two-factor login and an action log; tests on every push and daily database backups</li>
+            </ul>
+            <div class="chips"><span>React 19</span><span>TypeScript</span><span>Vite</span><span>Leaflet</span><span>Protomaps</span><span>Node.js · Express 5</span><span>MongoDB</span><span>Cloudflare R2</span></div>
+            <div class="links"><a href="https://loungemap.world">loungemap.world →</a></div>
+          </div>
+        </article>
+
+        <article class="project wide" id="cameo">
+          <img class="shot" src="assets/cameo.webp" alt="Cameo main canvas with color palette and brush settings" loading="lazy">
+          <div class="head"><h3>Cameo</h3><span class="meta">Oct – Nov 2026 · team of two</span></div>
+          <p class="tagline">A shared canvas where every wallet leaves one stroke forever. Season artworks become Solana NFTs for the people who drew them.</p>
+          <div class="cols">
+            <div>
+              <h4>The product</h4>
+              <ul>
+                <li>Main canvas drawn by everyone in real time, with zoom, minimap and practice mode</li>
+                <li>Seasons with their own canvas, capacity, entry rules and entry fee</li>
+                <li>Sign-in with Phantom, Solflare or Backpack</li>
+              </ul>
+            </div>
+            <div>
+              <h4>What I built</h4>
+              <ul>
+                <li>Season NFT minting, front to back: wallet signs first and the server after; preparation cut from three transactions to one; remaining NFTs approved in batches</li>
+                <li>Minting screen with progress steps, clear signature errors and a SOL balance check</li>
+                <li>Paid and unlimited seasons, profiles with balance and history, Solflare and Backpack support, CI and auto-deploys</li>
+              </ul>
+            </div>
+          </div>
+          <div class="chips"><span>React 19</span><span>TypeScript</span><span>TanStack Query</span><span>Zustand</span><span>NestJS</span><span>PostgreSQL</span><span>Socket.IO</span><span>Metaplex Core</span><span>Arweave</span></div>
+          <div class="links"><a href="https://cameoprint.com">cameoprint.com →</a><a href="https://github.com/crypto-worlds-fair-cameo/cameo-frontend">Frontend code →</a><a href="https://github.com/crypto-worlds-fair-cameo/cameo-backend">Backend code →</a></div>
+        </article>
+      </section>
+
+      <section id="how">
+        <h2>How I work</h2>
+        <p class="sub">AI coding tools write a lot of the code. I own the product, the decisions and the result.</p>
+        <div class="how">
+          <div><b>Plan and direct</b><p>I break features into small tasks and direct AI coding tools (Cursor, Claude, Gemini) to build them.</p></div>
+          <div><b>Verify before release</b><p>Every change is reviewed through its diff, tests and the real app on Pi testnet before it reaches mainnet.</p></div>
+          <div><b>Run it in production</b><p>Servers, deploys, backups, payments, admin tools and user reports: I keep the apps running after launch.</p></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Junseok Kang · <a href="https://github.com/DEVELOPFORPI">GitHub</a> · <a href="ko.html">한국어</a>
+    </footer>
+  </div>
+</body>
+</html>
