@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>라운지맵 · 강준석</title>
+  <meta name="description" content="전 세계 라운지와 가게를 찾는 지도">
+  <meta property="og:title" content="라운지맵 · 강준석">
+  <meta property="og:description" content="전 세계 라운지와 가게를 찾는 지도">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="alternate" hreflang="en" href="loungemap.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 fill=%22%234c1d95%22/%3E%3Ctext x=%2250%22 y=%2267%22 font-size=%2250%22 text-anchor=%22middle%22 fill=%22%23ffffff%22 font-family=%22Arial%22 font-weight=%22900%22%3EJK%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="../assets/new.css">
+</head>
+<body class="detail">
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-back" viewBox="0 0 20 20"><path fill="currentColor" d="M17 10a.75.75 0 0 1-.75.75H5.61l3.97 3.97a.75.75 0 1 1-1.06 1.06l-5.25-5.25a.75.75 0 0 1 0-1.06l5.25-5.25a.75.75 0 1 1 1.06 1.06L5.61 9.25h10.64A.75.75 0 0 1 17 10Z"/></symbol>
+    <symbol id="i-out" viewBox="0 0 20 20"><path fill="currentColor" d="M5.5 4a.75.75 0 0 0 0 1.5h7.94l-8.97 8.97a.75.75 0 1 0 1.06 1.06l8.97-8.97v7.94a.75.75 0 0 0 1.5 0V4.75A.75.75 0 0 0 15.25 4H5.5Z"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></g></symbol>
+  </svg>
+
+  <a class="skip" href="#content">본문으로 건너뛰기</a>
+  <div class="light" aria-hidden="true"></div>
+
+  <div class="layout">
+    <header class="intro">
+      <div>
+        <a class="back" href="../ko.html#projects"><svg aria-hidden="true"><use href="#i-back"/></svg><span>강준석</span></a>
+        <img class="detail-logo" src="../assets/logos/loungemap.svg" alt="" width="64" height="64">
+        <h1 class="detail-name">라운지맵</h1>
+        <p class="role">전 세계 라운지와 가게를 찾는 지도</p>
+        <p class="detail-meta"><span>2026.07 – 현재</span><span>기여도 95%</span></p>
+        <ol class="timeline" aria-label="업데이트 기록">
+          <li><time datetime="2026-07">2026.07</time><span>지도·Pi 로그인 첫 버전</span></li>
+          <li><time datetime="2026-08">2026.08</time><span>로그인 없이 둘러보기</span></li>
+          <li><time datetime="2026-11">2026.11</time><span>자체 지도로 교체</span></li>
+          <li><time datetime="2026-11">2026.11</time><span>라운지와 1:1 채팅</span></li>
+          <li><time datetime="2026-12">2026.12</time><span>라운지 소개·리뷰 자동 번역</span></li>
+        </ol>
+        <div class="detail-text">
+          <ul class="points">
+            <li>지역·이름·분류로 장소 검색</li>
+            <li>라운지 소개·리뷰 자동 번역</li>
+            <li>자동 테스트와 매일 DB 백업</li>
+          </ul>
+          <ul class="chips" aria-label="사용한 기술"><li>React</li><li>TypeScript</li><li>Leaflet</li><li>Node.js</li><li>MongoDB</li></ul>
+        </div>
+      </div>
+
+      <ul class="links" aria-label="바깥 링크">
+        <li><a href="https://loungemap.world"><svg aria-hidden="true"><use href="#i-out"/></svg><span>loungemap.world</span></a></li>
+        <li><a href="loungemap.html" lang="en"><svg aria-hidden="true"><use href="#i-globe"/></svg><span>English</span></a></li>
+      </ul>
+    </header>
+
+    <main id="content" class="content">
+      <div class="detail-body screens">
+        <div class="gallery" role="group" aria-label="앱 화면">
+          <figure class="shot"><img src="../assets/loungemap-map.webp" alt="지도 위 라운지와 미리보기" width="600" height="1298"></figure>
+          <figure class="shot"><img src="../assets/loungemap-search.webp" alt="나라·라운지 이름으로 검색" width="600" height="1298"></figure>
+          <figure class="shot"><img src="../assets/loungemap-category.webp" alt="분류로 찾기" width="600" height="1298"></figure>
+          <figure class="shot"><img src="../assets/loungemap-detail.webp" alt="라운지 상세: 영업시간·리뷰" width="600" height="1298"></figure>
+          <figure class="shot"><img src="../assets/loungemap-chat.webp" alt="라운지와 채팅" width="600" height="1298"></figure>
+          <figure class="shot"><img src="../assets/loungemap-register.webp" alt="내 라운지 등록" width="600" height="1298"></figure>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/new.js"></script>
+</body>
+</html>

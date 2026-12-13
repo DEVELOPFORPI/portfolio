@@ -1,0 +1,269 @@
+/* 강준석 포트폴리오: 검정 바탕(#0a0a0a)
+   넓은 화면: 왼쪽 고정(사진·이름·메뉴·링크) + 오른쪽 About · Experience · Projects */
+:root {
+  --bg: #0a0a0a;
+  --surface: rgba(255, 255, 255, 0.05);
+  --line: rgba(255, 255, 255, 0.12);
+  --text: #ffffff;
+  --soft: #e6e6e6;
+  --muted: #a3a3a3;
+  --faint: #858585;
+  --violet: #4c1d95;
+  --violet-text: #c4b5fd;
+  --display: "Space Grotesk", "Pretendard Variable", Pretendard, sans-serif;
+  --body: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --pad: 24px;
+}
+@media (min-width: 768px) { :root { --pad: 48px; } }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--bg); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--muted);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.6;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+h1, h2, p, ul, ol, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+:focus-visible { outline: 2px solid var(--violet-text); outline-offset: 3px; border-radius: 4px; }
+::selection { background: var(--violet); color: #fff; }
+
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.skip { position: absolute; left: 16px; top: -60px; z-index: 20; padding: 8px 14px; border-radius: 6px; background: #fff; color: #000; font-weight: 700; }
+.skip:focus { top: 16px; }
+
+/* 위에서 비치는 흰 빛, 마우스를 따라 움직임 */
+.light {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(640px circle at var(--x, 18%) var(--y, -6%), rgba(255, 255, 255, 0.075), transparent 70%);
+}
+
+.layout { position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 0 var(--pad); }
+
+/* ---------- 왼쪽: 사진·이름·한 줄·메뉴·링크 ---------- */
+.intro { padding: 56px 0 32px; }
+.avatar { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; object-position: 50% 30%; background: #fff; }
+.name { margin-top: 22px; font-size: clamp(40px, 6vw, 52px); font-weight: 800; line-height: 1.1; letter-spacing: -0.025em; color: var(--text); }
+.role { margin-top: 12px; font-size: clamp(18px, 2.2vw, 21px); font-weight: 600; line-height: 1.45; color: var(--soft); text-wrap: balance; }
+
+/* 메뉴: 넓은 화면에서만 보임, 지금 보는 칸은 선이 길어지고 흰 글씨 */
+.nav { display: none; margin-top: 56px; }
+.nav a { display: inline-flex; align-items: center; gap: 16px; padding: 8px 0; font-size: 13.5px; font-weight: 700; letter-spacing: 0.02em; color: var(--faint); transition: color 0.15s; }
+.nav-line { display: block; width: 32px; height: 1px; background: currentColor; transition: width 0.15s; }
+.nav a:hover,
+.nav a:focus-visible,
+.nav a[aria-current="true"] { color: var(--text); }
+.nav a:hover .nav-line,
+.nav a:focus-visible .nav-line,
+.nav a[aria-current="true"] .nav-line { width: 64px; }
+
+.links { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 28px; }
+.links a { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--muted); transition: color 0.15s; }
+.links a:hover { color: var(--text); }
+.links svg { width: 20px; height: 20px; flex: none; }
+
+/* ---------- 오른쪽: About · Experience · Projects ---------- */
+.content { padding-bottom: 72px; container-type: inline-size; }
+.section + .section { margin-top: 80px; }
+
+/* 좁은 화면: 칸 제목이 맨 위에 붙어 따라옴 */
+.section-h {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  margin: 0 calc(var(--pad) * -1) 12px;
+  padding: 14px var(--pad);
+  background: rgba(10, 10, 10, 0.78);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  color: var(--text);
+}
+
+/* About: 첫 줄은 크게 한 문장, 그 아래 짧은 문단 */
+.about p { font-size: 16px; line-height: 1.7; color: var(--muted); text-wrap: pretty; }
+.about p + p { margin-top: 14px; }
+.about .lead { font-size: clamp(20px, 5.4vw, 23px); font-weight: 600; line-height: 1.45; letter-spacing: -0.01em; color: var(--text); text-wrap: balance; }
+.about .lead + p { margin-top: 20px; }
+@media (min-width: 1024px) {
+  .about p { font-size: 17px; }
+  .about .lead { font-size: 24px; }
+  .about .lead + p { margin-top: 24px; }
+}
+
+/* Experience: 회사 · 직무 · 기간 → 누르면 회사 상세(앱 줄처럼 오른쪽 화살표) */
+.jobs { border-top: 1px solid var(--line); }
+.job { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; column-gap: 12px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.job-org { grid-column: 1; grid-row: 1; font-size: 16px; font-weight: 700; color: var(--text); white-space: nowrap; transition: color 0.15s; }
+.job-when { grid-column: 2; grid-row: 1; font-family: var(--display); font-size: 13.5px; font-weight: 500; color: var(--faint); white-space: nowrap; }
+.job-role { grid-column: 1 / 3; grid-row: 2; font-size: 14.5px; color: var(--muted); }
+.job .out { grid-column: 3; grid-row: 1 / span 2; }
+
+/* 쓴 기술 칩 */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips > * { padding: 2px 10px; border-radius: 999px; background: rgba(196, 181, 253, 0.1); color: var(--violet-text); font-size: 12px; font-weight: 600; line-height: 1.6; white-space: nowrap; }
+
+/* Projects: 로고 · 이름 · 짧은 설명, 아래에 기술 칩 → 누르면 상세 페이지 */
+.apps { border-top: 1px solid var(--line); }
+.apps li { border-bottom: 1px solid var(--line); }
+.app { position: relative; display: flex; align-items: flex-start; gap: 16px; padding: 16px 0; isolation: isolate; }
+.logo { width: 44px; height: 44px; flex: none; border: 1px solid var(--line); border-radius: 11px; object-fit: cover; }
+.app-text { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }
+.app-name { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; color: var(--text); white-space: nowrap; transition: color 0.15s; }
+.tag { display: inline-block; padding: 1px 10px; border-radius: 999px; background: var(--violet); color: #fff; font-size: 12px; font-weight: 700; line-height: 1.6; white-space: nowrap; }
+.app-what { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 14.5px; color: var(--muted); white-space: nowrap; }
+/* 수상 표시: 이름·설명 아래 한 줄 */
+.app-award { flex-basis: 100%; margin-top: 6px; }
+.app-text .chips { flex-basis: 100%; margin-top: 8px; }
+.out { align-self: center; width: 16px; height: 16px; flex: none; color: var(--faint); transition: transform 0.15s, color 0.15s; }
+
+/* 폰처럼 아주 좁으면 모든 앱 줄을 똑같이 이름 위, 설명 아래로(몇 줄만 꺾이지 않게) */
+@container (max-width: 369px) {
+  .app-text { flex-direction: column; align-items: flex-start; gap: 0; }
+  .app-name, .app-what { max-width: 100%; line-height: 1.4; }
+  .app-award, .app-text .chips { flex-basis: auto; }
+}
+/* 오른쪽 칸이 넓으면 앱 이름 칸을 맞춤 */
+@container (min-width: 560px) {
+  .app-text { display: grid; grid-template-columns: 168px minmax(0, 1fr); align-items: center; }
+  .app-award, .app-text .chips { grid-column: 1 / -1; }
+}
+/* 경력은 다 들어갈 만큼 넓을 때만 한 줄씩(회사 · 직무 · 기간), 아니면 두 줄 */
+@container (min-width: 580px) {
+  .job { grid-template-columns: 180px minmax(0, 1fr) max-content auto; column-gap: 16px; }
+  .job-role { grid-column: 2; grid-row: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .job-when { grid-column: 3; }
+  .job .out { grid-column: 4; grid-row: 1; }
+}
+/* 줄마다 회사·직무·기간 칸이 세로로 맞게 */
+@supports (grid-template-columns: subgrid) {
+  @container (min-width: 580px) {
+    .jobs { display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content auto; column-gap: 16px; }
+    .jobs > li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; }
+    .job { grid-column: 1 / -1; grid-template-columns: subgrid; }
+  }
+}
+
+/* ---------- 프로젝트 상세: 왼쪽 이름·한 줄·기간·링크, 오른쪽 화면·한 일·기술 ---------- */
+.detail .intro { padding-top: 28px; }
+.detail.no-shots .intro { padding-bottom: 56px; }
+.back { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 36px; font-size: 14px; font-weight: 700; color: var(--violet-text); }
+.back svg { width: 16px; height: 16px; flex: none; transition: transform 0.15s; }
+.back:hover svg { transform: translateX(-3px); }
+.detail-logo { width: 64px; height: 64px; border: 1px solid var(--line); border-radius: 15px; object-fit: cover; }
+.detail-name { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 20px; font-size: clamp(34px, 5vw, 46px); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; color: var(--text); }
+.detail-award { margin-top: 14px; }
+.detail-award .tag { padding: 3px 12px; font-size: 13px; }
+.detail-meta { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 14px 0 0; font-size: 14px; color: var(--faint); }
+.detail-body { display: grid; gap: 32px; }
+.shot { margin: 0; }
+.shot img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 14px; background: #141414; }
+.detail-body.phone .shot { max-width: 280px; }
+.points li { position: relative; padding-left: 20px; font-size: 16px; line-height: 1.7; color: var(--soft); }
+.points li + li { margin-top: 10px; }
+.points li::before { content: ""; position: absolute; left: 2px; top: 0.72em; width: 6px; height: 6px; border-radius: 50%; background: var(--violet-text); }
+.detail-text .chips { margin-top: 28px; }
+.detail-text .chips > * { padding: 3px 12px; font-size: 13px; }
+/* 앱 상세: 요점·기술은 왼쪽 칸 업데이트 기록 아래(기술 칸은 첫 화면처럼 작게, 한 줄로) */
+.intro .detail-text { margin-top: 32px; }
+.intro .detail-text .chips > * { padding: 2px 10px; font-size: 12px; }
+/* 상세의 업데이트 기록(왼쪽 칸, 기간 줄 아래): 왼쪽 날짜, 오른쪽 한 줄, 줄 사이 옅은 선 */
+.timeline { margin: 32px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.timeline li { display: grid; grid-template-columns: 5em minmax(0, 1fr); column-gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.6; color: var(--soft); }
+.timeline time { color: var(--faint); font-variant-numeric: tabular-nums; }
+/* 회사 상세: 맡은 일 한 줄(크게)과 왜 필요했는지(작게), 왼쪽 칸 기간 줄 아래 */
+.story { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
+.story .lead { font-size: clamp(19px, 5vw, 21px); font-weight: 600; line-height: 1.5; letter-spacing: -0.01em; color: var(--text); text-wrap: balance; }
+.story p + p { margin-top: 14px; font-size: 16px; line-height: 1.7; color: var(--muted); text-wrap: pretty; }
+@container (min-width: 560px) {
+  .detail-body.phone { grid-template-columns: 240px minmax(0, 1fr); gap: 40px; align-items: start; }
+  .detail-body.phone .shot { max-width: none; }
+}
+/* 화면이 여러 장인 앱 상세: 넘기지 않고 한눈에, 여섯 장을 세 장씩 두 줄로(화면 크기와 상관없이), 그 아래 한 일·기술 */
+.detail-body.screens { gap: 36px; }
+.gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+/* 컴퓨터 화면 앱(까메오): 가로로 넓은 화면을 한 줄에 한 장씩 크게(인쇄는 두 장씩) */
+.gallery.wide { grid-template-columns: minmax(0, 1fr); }
+/* 회사 상세의 현장 사진: 높이를 맞춘 사진 줄(가로·세로 사진 모양 그대로), 옆으로 넘김 */
+.gallery.photos { display: flex; gap: 12px; padding-bottom: 12px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.22) transparent; }
+.gallery.photos .shot { flex: 0 0 auto; scroll-snap-align: start; }
+.gallery.photos .shot img { width: auto; max-width: none; height: 220px; }
+@container (min-width: 560px) { .gallery.photos .shot img { height: 260px; } }
+@media screen and (max-width: 1023px) {
+  /* 한 단 화면: 사진 줄을 화면 양 끝까지 펴서, 오른쪽 끝에 다음 사진이 살짝 보이게 */
+  .gallery.photos { margin-inline: calc(-1 * var(--pad)); padding-inline: var(--pad); scroll-padding-inline: var(--pad); }
+}
+
+/* ---------- 넓은 화면: 왼쪽 고정, 칸 제목은 메뉴가 대신 ---------- */
+@media (min-width: 1024px) {
+  .layout { display: flex; align-items: flex-start; justify-content: space-between; gap: 48px; padding: 0 64px; }
+  .intro { position: sticky; top: 0; display: flex; flex-direction: column; justify-content: space-between; width: 42%; height: 100vh; padding: 76px 0; }
+  .nav { display: block; }
+  .links { margin-top: 0; }
+  /* 첫 화면: 링크 줄이 역할 줄 바로 밑(About 메뉴 위) */
+  .role + .links { margin-top: 28px; }
+  .content { width: 54%; padding: 84px 0 96px; }
+  .section { scroll-margin-top: 84px; }
+  /* 칸 사이(About · Experience · Projects)는 모두 같은 간격, 화면 높이의 22%쯤 */
+  .section + .section { margin-top: clamp(140px, 22vh, 230px); }
+  /* 마지막 칸은 메뉴를 누르면 맨 위까지 올라오게 높이를 채움(180 = 위 84 + 아래 96) */
+  .content > .section:last-child { min-height: calc(100vh - 180px); }
+  .section-h { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  /* 상세의 왼쪽 칸: 업데이트 기록까지 담고, 화면보다 길면 끝까지 보인 뒤에 붙음(new.js가 --stick을 정함) */
+  .detail .intro { top: var(--stick, 0px); height: auto; min-height: 100vh; row-gap: 28px; padding-top: 64px; }
+  /* 화면 캡처가 아직 없는 앱 상세: 오른쪽 칸 없이 한 칸으로 가운데 */
+  .detail.no-shots .layout { justify-content: center; }
+  .detail.no-shots .intro { position: static; width: min(100%, 560px); min-height: 0; padding-bottom: 96px; }
+}
+@media (min-width: 1024px) and (max-height: 560px) {
+  .intro { position: static; height: auto; }
+}
+@media (min-width: 1024px) and (hover: hover) {
+  .app, .job { transition: opacity 0.2s; }
+  .app::before, .job::before { content: ""; position: absolute; inset: 0 -16px; z-index: -1; border-radius: 10px; transition: background 0.2s; }
+  .app:hover::before, .job:hover::before { background: var(--surface); }
+  .app:hover .app-name,
+  .app:hover .out,
+  .job:hover .job-org,
+  .job:hover .out { color: var(--violet-text); }
+  .app:hover .out, .job:hover .out { transform: translateX(3px); }
+  .apps:hover .app:not(:hover),
+  .jobs:hover .job:not(:hover) { opacity: 0.5; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
+
+/* ---------- 인쇄·PDF: 위에서 아래로 쭉 ---------- */
+@media print {
+  @page { size: A4; margin: 0; }
+  html, body { background: var(--bg); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .light, .skip, .nav { display: none !important; }
+  .layout { display: block; max-width: none; padding: 0 56px; }
+  .intro, .detail .intro { position: static; height: auto; min-height: 0; padding: 56px 0 28px; }
+  .content > .section { min-height: 0; }
+  .content { width: auto; padding: 0 0 48px; }
+  .section-h { position: static; margin: 0 0 12px; padding: 0; background: none; }
+  .section + .section { margin-top: 40px; }
+  .stats, .jobs li, .apps li, .timeline li { break-inside: avoid; }
+  .gallery, .gallery.photos { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; padding: 0; overflow: visible; }
+  .gallery.photos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .gallery.photos .shot img { width: 100%; height: auto; }
+  .gallery.wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
