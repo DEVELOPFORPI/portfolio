@@ -9,7 +9,7 @@ Pi Hackathon 2025 수상작. 직접 만들고 운영하는 웹 앱 7개.
 | 프로젝트 | 소개 | 바로 가기 |
 |---|---|---|
 | [블라인드 라운지](https://developforpi.github.io/portfolio/projects/blind-lounge-ko.html) | 소셜·실시간 채팅 앱 | [blindlounge.com](https://blindlounge.com) |
-| [파이피크](https://developforpi.github.io/portfolio/projects/pipeek-ko.html) | 파이 블록체인 탐색기 | [pipeek.com](https://pipeek.com) |
+| [피크제로](https://developforpi.github.io/portfolio/projects/peekzero-ko.html) | 파이 블록체인 탐색기 | [peekzero.com](https://peekzero.com) |
 | [마켓파이파이](https://developforpi.github.io/portfolio/projects/marketpiepie-ko.html) | 파이 중고 장터 | [marketpiepie.com](https://marketpiepie.com) |
 | [라운지맵](https://developforpi.github.io/portfolio/projects/loungemap-ko.html) | 전 세계 라운지·가게 지도 | [loungemap.world](https://loungemap.world) |
 | [까메오](https://developforpi.github.io/portfolio/projects/cameo-ko.html) | 솔라나 NFT 공유 캔버스 | [cameoprint.com](https://cameoprint.com) |
